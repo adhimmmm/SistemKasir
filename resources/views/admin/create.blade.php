@@ -1,0 +1,100 @@
+<x-app-layout>
+
+    {{--  <x-slot name="header">
+        
+    </x-slot>  --}}
+
+
+    {{--  Tampilan untuk pesan Gagal  --}}
+    <div class="max-w-7xl mx-auto bg-white p-8 shadow-lg rounded-xl mt-10">
+        <h2 class="text-2xl font-bold text-gray-700 mb-6">➕ Tambah Produk Baru</h2>
+        @if ($errors->any())
+            <div x-data="{show: true}" x-show="show"
+                class="flex justify-center items-center m-1 font-medium py-1 px-2 rounded-md text-red-700 bg-red-100 border border-red-300 ">
+                <div class="text-xl font-normal  max-w-full flex-initial">
+                    @foreach ($errors->all() as $error)
+                        {{ $error }}
+                    @endforeach
+                </div>
+                <div  @click="show = false" class="flex flex-auto flex-row-reverse">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="feather feather-x cursor-pointer hover:text-red-400 rounded-full w-5 h-5 ml-2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <form action="{{ route('manajementProduct.store') }}" method="POST" enctype="multipart/form-data"
+            class="space-y-6">
+            @csrf
+            <!-- Nama Produk -->
+            <div>
+                <label class="block text-gray-700 font-medium">Nama Produk</label>
+                <input type="text" name="name" placeholder="Masukkan nama produk" required value="{{ old('name') }}" autocomplete="off"
+                    class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none">
+            </div>
+
+            <!-- Harga & Stok -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-700 font-medium">Harga</label>
+                    <input type="number" name="price" placeholder="Rp" required value="{{ old('price') }}"
+                        class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-medium">Stok</label>
+                    <input type="number" name="stock" placeholder="Jumlah stok" required value="{{ old('stock') }}"
+                        class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Kategori -->
+            <div>
+                <label class="block text-gray-700 font-medium">Kategori</label>
+                <select name="product_type_id" required
+                    class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none">
+                    <option value="{{ old('product_type_id') }}">-- Pilih Kategori --</option>
+                    @foreach ($product_type as $pt)
+                        <option value="{{ $pt->id }}">{{ $pt->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <!-- Deskripsi -->
+            <div>
+                <label class="block text-gray-700 font-medium">Deskripsi</label>
+                <textarea name="description" rows="4" placeholder="Tuliskan deskripsi produk"  aria-valuenow="{{ old('description') }}"
+                    class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Upload Gambar -->
+            <div>
+                <label class="block text-gray-700 font-medium">Upload Gambar</label>
+                <input type="file" name="image"
+                    class="w-full mt-2 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300 focus:outline-none">
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex justify-end space-x-3">
+                <button type="reset" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-5 py-2 rounded-lg shadow">
+                    Batal
+                </button>
+                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-lg shadow">
+                    Simpan Produk
+                </button>
+            </div>
+        </form>
+    </div>
+
+
+
+
+
+
+</x-app-layout>
