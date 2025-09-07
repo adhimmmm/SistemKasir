@@ -72,12 +72,13 @@
             <table class="min-w-full text-sm text-left">
                 <thead class="bg-gray-200 border-b text-gray-600">
                     <tr>
-                        <th class="px-6 py-3">NO</th>
+                        <th class="px-6 py-3">No</th>
                         <th class="px-6 py-3">Name</th>
                         <th class="px-6 py-3">Price</th>
                         <th class="px-6 py-3">Stock</th>
-                        <th class="px-6 py-3">Image</th>
                         <th class="px-6 py-3">Category</th>
+                        <th class="px-6 py-3">Image</th>
+                        <th class="px-6 py-3">Created_at</th>
                         <th class="px-6 py-3 text-center">Actions</th>
                     </tr>
                 </thead>
@@ -91,6 +92,9 @@
                             <td class="px-6 py-4 font-semibold text-gray-800 ">Rp
                                 {{ number_format($data->price, 0, ',', '.') }}</td>
                             <td class="px-6 py-4 font-semibold text-gray-800">{{ $data->stock }}</td>
+                            <td class="px-6 py-4 font-semibold text-gray-800">
+                                {{ $data->ProductType->name ?? 'Tidak ada kategori' }}
+                            </td>
                             <td class="px-6 py-4">
                                 <img src="{{ asset(
                                     '/storage/products
@@ -99,15 +103,17 @@
                                     alt="{{ $data->name }}" class="h-12 w-12 rounded-lg object-cover shadow">
                             </td>
                             <td class="px-6 py-4 font-semibold text-gray-800">
-                                {{ $data->ProductType->name ?? 'Tidak ada kategori' }}
+                                {{ $data->created_at }}
                             </td>
                             <td class="px-6 py-4 text-center flex justify-center gap-2">
-                                <button
-                                    class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
-                                    Edit</button>
+                                    <a href="{{ route('manajementProduct.edit', $data->id) }}"
+                                        class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
+                                        Edit
+                                    </a>
                                 <button
                                     class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow text-sm">🗑️
-                                    Delete</button>
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     @endforeach

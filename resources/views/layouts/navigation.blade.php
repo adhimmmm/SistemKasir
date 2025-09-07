@@ -21,11 +21,11 @@
                         {{ __('Manajement Product') }}
                     </x-nav-link>
                 </div>
-                {{--  <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('manajementProduct.create')" :active="request()->routeIs('manajementProduct.create')">
-                        {{ __('Tambah Barang') }}
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('manajementCategory.index')" :active="request()->routeIs('manajementCategory.index')">
+                        {{ __('Manajement Category') }}
                     </x-nav-link>
-                </div>  --}}
+                </div>
             </div>
 
             <!-- Settings Dropdown -->

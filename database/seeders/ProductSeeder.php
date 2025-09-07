@@ -13,19 +13,20 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('product_types')->insert([
-            'id' => 1,
-            'name' => 'makanan',
-        ]);;
+    //     DB::table('product_types')->insert([
+    //         'id' => 2,
+    //         'name' => 'Minuman',
+    //     ],
+    // );
 
-        DB::table('products')->insert([
-            'id' => 1,
-            'product_type_id' => 1,
-            'name' => 'kopi kenangan',
-            'price' => 12000,
-            'stock' => 10,
-            'image' => 'noimage.png',
-            'description' => 'barang new',
-        ]);
+        // DB::table('products')->insert([
+        //     'id' => 1,
+        //     'product_type_id' => 1,
+        //     'name' => 'kopi kenangan',
+        //     'price' => 12000,
+        //     'stock' => 10,
+        //     'image' => 'noimage.png',
+        //     'description' => 'barang new',
+        // ]);
     }
 }

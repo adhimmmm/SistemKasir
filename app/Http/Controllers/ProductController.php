@@ -16,8 +16,8 @@ class ProductController extends Controller
     public function index()
     {
         //ambil data dari tabel products
-        $product = Product::with('ProductType')->get();
-        return view('admin.index', compact('product'));
+        $product = Product::latest()->with('ProductType')->get();
+        return view('admin.manajementProduct.index', compact('product'));
     }
 
     /**
@@ -25,10 +25,10 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //mengambil data dari tabel product_type
-        $product_type = ProductTypes::all();
+        //mengambil data dari tabel product_type nama dan id nya saja
+        $product_type = ProductTypes::select('id', 'name')->get();
         //mengembalikan view halaman create
-        return view('admin.create', compact('product_type'));
+        return view('admin.manajementProduct.create', compact('product_type'));
     }
 
     /**
@@ -62,7 +62,7 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+       //untuk menampilkan detail data 
     }
 
     /**
@@ -70,7 +70,14 @@ class ProductController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        //ambil data yang sama berdasarkan id yang dikirm
+        $data = Product::with('ProductType')->find($id);
+
+        //ambil data dari tabel products_types untuk edit category product
+        $category = ProductTypes::select('id', 'name')->get();
+
+        //menampilkan halaman edit berdasarkan data yang sesuai dengan id
+        return view('admin.manajementProduct.edit', compact('data', 'category'));
     }
 
     /**

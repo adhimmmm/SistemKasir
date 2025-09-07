@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -16,6 +17,7 @@ Route::middleware(['auth', 'verified'])->group( function () {
         //route untuk halaman admin selain dashboard
         Route::prefix('admin/dahsboard')->group(function () {            
             Route::resource('/manajemenProduct', ProductController::class)->names('manajementProduct');
+            Route::resource('/manajementCategory', CategoryController::class)->names('manajementCategory');
         });
 });
 

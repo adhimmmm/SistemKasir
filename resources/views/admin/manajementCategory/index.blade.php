@@ -1,0 +1,103 @@
+<x-app-layout>
+
+
+    <div class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold text-gray-700">📦 Product Management</h2>
+            <div class="flex space-x-2">
+                <a href="{{ route('manajementProduct.create') }}"
+                    class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow">
+                    ➕ Add Product
+                </a>
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg shadow">
+                    ➕ Add Category
+                </button>
+            </div>
+        </div>
+
+
+
+        <!-- Filter & Search -->
+        <div class="bg-white rounded-lg shadow p-4 mb-6 flex flex-col md:flex-row md:items-center md:justify-between">
+            <div class="flex items-center space-x-2 w-full md:w-1/2">
+                <input type="text" placeholder="🔍 Search product..."
+                    class="w-full md:w-2/3 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300">
+                <select class="px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300">
+                    <option value="">All Categories</option>
+                    <option value="food">Food</option>
+                    <option value="drink">Drink</option>
+                    <option value="other">Other</option>
+                </select>
+                <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg">Reset</button>
+            </div>
+        </div>
+
+        {{--  Tampilan untuk pesan Berhasil dan Gagal  --}}
+        @if (session('success'))
+            <div
+                class="flex justify-center items-center m-1 mb-4 font-medium py-1 px-2 rounded-md text-white bg-green-600 border border-green-600 ">
+                <div slot="avatar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="feather feather-check-circle w-5 h-5 mx-2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="text-xl font-normal  max-w-full flex-initial">
+                    <div class="py-2">Success
+                        <div class="text-sm font-base">{{ session('success') }}<a
+                                href="/#">here</a></div>
+                    </div>
+                </div>
+                <div class="flex flex-auto flex-row-reverse">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="feather feather-x cursor-pointer hover:text-green-400 rounded-full w-5 h-5 ml-2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+
+
+        <!-- Table -->
+        <div class="overflow-x-auto bg-white rounded-lg shadow">
+            <table class="min-w-full text-sm text-left">
+                <thead class="bg-gray-200 border-b text-gray-600">
+                    <tr>
+                        <th class="px-6 py-3">ID</th>
+                        <th class="px-6 py-3">Name category</th>
+                        <th class="px-6 py-3">Created_at</th>
+                        <th class="px-6 py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                   @foreach ($data as $category )
+                       
+                   @endforeach
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-6 py-4 text-gray-700 font-medium">{{ $category->id }}</td>
+                            <td class="px-6 py-4 font-semibold text-gray-800 items-center">{{ $category->name }}</td>
+                            <td class="px-6 py-4 font-semibold text-gray-800 ">{{ $category->created_at }}</td>
+                            <td class="px-6 py-4 text-center flex justify-center gap-2">
+                                <button
+                                    class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
+                                    Edit</button>
+                                <button
+                                    class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow text-sm">🗑️
+                                    Delete</button>
+                            </td>
+                        </tr>
+                  
+                </tbody>
+            </table>
+        </div>
+    </div>
+</x-app-layout>
