@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\ProductType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\ProductTypes;
 
 class Product extends Model
 {
@@ -22,7 +22,7 @@ class Product extends Model
     //relasi antar tabel products dengan product_types (many to one)
     public function ProductType()
     {
-        return $this->belongsTo(ProductTypes::class);
+        return $this->belongsTo(ProductType::class);
     }
 
     //relasi antar tabel products dengan order_items (one to many)

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\ProductType;
 use App\Models\ProductTypes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -28,7 +29,7 @@ class ProductController extends Controller
     public function create()
     {
         //mengambil data dari tabel product_type nama dan id nya saja
-        $product_type = ProductTypes::select('id', 'name')->get();
+        $product_type = ProductType::select('id', 'name')->get();
         //mengembalikan view halaman create
         return view('admin.manajementProduct.create', compact('product_type'));
     }
@@ -78,7 +79,7 @@ class ProductController extends Controller
         $data = Product::with('ProductType')->find($id);
 
         //ambil data dari tabel products_types untuk edit category product
-        $category = ProductTypes::select('id', 'name')->get();
+        $category = ProductType::select('id', 'name')->get();
 
         //menampilkan halaman edit berdasarkan data yang sesuai dengan id
         return view('admin.manajementProduct.edit', compact('data', 'category'));

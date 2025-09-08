@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CategoryRequest;
+use App\Models\ProductType;
 use App\Models\ProductTypes;
 use Illuminate\Http\Request;
+use App\Http\Requests\CategoryRequest;
 
 class CategoryController extends Controller
 {
@@ -15,7 +16,7 @@ class CategoryController extends Controller
     {
 
         //ambil data di database
-        $data = ProductTypes::select('id', 'name', 'created_at')->get();
+        $data = ProductType::latest()->select('id', 'name', 'created_at')->get();
 
         //mengembalikan data ke view
         return view('admin.manajementCategory.index', compact('data'));
@@ -24,10 +25,7 @@ class CategoryController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        
-    }
+    public function create() {}
 
     /**
      * Store a newly created resource in storage.
@@ -35,8 +33,11 @@ class CategoryController extends Controller
     public function store(CategoryRequest $request)
     {
 
-        
+        ProductType::create([
+            'name' => $request->name,
+        ]);
 
+        return back()->with('success', 'Category berhasil ditambahkan!');
     }
 
     /**
@@ -68,6 +69,14 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        //ambil data dari tabel yang sesuai dengan id yang di kirim
+        $data = ProductType::findOrFail($id);
+
+        //hapus data
+        $data->delete();
+
+        //kembali ke halaman 
+        return back()->with('success', 'Data berhasil dihapus!');
+
     }
 }

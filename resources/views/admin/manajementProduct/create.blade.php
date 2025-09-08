@@ -3,10 +3,6 @@
     <div class="max-w-7xl mx-auto bg-white p-8 shadow-lg rounded-xl mt-10">
         <div class="flex justify-between items-center">
             <h2 class="text-2xl font-bold text-gray-700">➕ Tambah Produk Baru</h2>
-            <a href="{{ route('manajementCategory.create') }}"  
-                    class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow">
-                    Add Category
-                </a>
         </div>
     {{--  Tampilan untuk pesan Gagal end  --}}
 
@@ -90,7 +86,7 @@
 
             <!-- Tombol Aksi -->
             <div class="flex justify-end space-x-3">
-                <button type="reset"
+                <button type="reset" onclick="history.back()"
                     class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-5 py-2 rounded-lg shadow">
                     Batal
                 </button>

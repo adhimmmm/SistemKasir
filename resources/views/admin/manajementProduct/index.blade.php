@@ -111,18 +111,37 @@
                                     class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
                                     Edit
                                 </a>
-                                {{--  form untuk delete start  --}}
-                                <form action="{{ route('manajementProduct.destroy', $data->id) }}", method="POST"
-                                    onsubmit="return confirm('Anda Yakin?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button
-                                        class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow text-sm">🗑️
-                                        Delete
-                                    </button>
-                                </form>
-                                {{--  form untuk delete start  --}}
 
+
+
+                                <x-confirm-modal>
+                                    <x-slot name="title">Konfirmasi Penghapusan</x-slot>
+                                    <x-slot name="message">Apakah Anda yakin ingin menghapus data ini? Tindakan ini
+                                        tidak dapat dibatalkan.</x-slot>
+                                    <x-slot name="buttons">
+
+                                        {{--  form untuk delete start  --}}
+                                        <form action="{{ route('manajementProduct.destroy', $data->id) }}",
+                                            method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                        {{--  form untuk delete start  --}}
+
+
+                                        <button @click="open = false" type="button"
+                                            class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm-text-sm">
+                                            Batal
+                                        </button>
+                                    </x-slot>🗑️
+                                    Delete
+                                </x-confirm-modal>
+
+                                
                             </td>
                         </tr>
                     @endforeach
