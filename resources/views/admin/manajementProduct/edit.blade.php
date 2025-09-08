@@ -35,9 +35,10 @@
         {{--  Untuk menampilkan pesan error menambahkan data end  --}}
 
         {{--  form untuk mengisi data product start  --}}
-        <form action="{{ route('manajementProduct.store') }}" method="POST" enctype="multipart/form-data"
+        <form action="{{ route('manajementProduct.update', $data->id) }}" method="POST" enctype="multipart/form-data"
             class="space-y-6">
             @csrf
+            @method('PUT')
 
                 
             <!-- Nama Produk -->

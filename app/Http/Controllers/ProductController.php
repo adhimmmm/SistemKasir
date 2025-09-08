@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreProductRequest;
 use App\Models\Product;
 use App\Models\ProductTypes;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\StoreProductRequest;
+use App\Http\Requests\UpdateProductRequest;
 
 
 class ProductController extends Controller
@@ -40,6 +42,8 @@ class ProductController extends Controller
 
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('products', 'public');
+        } else {
+            $imagePath = null;
         }
 
         Product::create([
@@ -52,8 +56,8 @@ class ProductController extends Controller
         ]);
 
         return redirect()->route('manajementProduct.index')->with([
-            'success' => 'Produk berhasil ditambahkan!',
-            'error' => 'Produk berhasil ditambahkan!',
+            'success' => 'Produk' .  $request->name . 'berhasil ditambahkan!',
+            'error' => 'Produk gagal ditambahkan!',
         ]);
     }
 
@@ -62,7 +66,7 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-       //untuk menampilkan detail data 
+        //untuk menampilkan detail data 
     }
 
     /**
@@ -83,9 +87,35 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateProductRequest $request, string $id)
     {
-        //
+        //ambil data berdasarkan id
+        $product = Product::with('ProductType')->findOrFail($id);
+
+        //default image (ambil dari database)
+        $imagePath = $product->image;
+
+        //cek apakah ada file foto yang di upload
+        if ($request->hasFile('image')) {
+            //hapus gambar yang ada dalam database
+            if ($product->image && Storage::disk('public')->exists($product->image)) {
+                Storage::disk('public')->delete($product->image);
+            }
+            //simpan gambar baru 
+            $imagePath = $request->file('image')->store('products', 'public');
+        }
+
+        //update data yang baru
+        $product->update([
+            'product_type_id' => $request->product_type_id,
+            'name' => $request->name,
+            'price' => $request->price,
+            'stock' => $request->stock,
+            'image' => $imagePath,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('manajementProduct.index')->with('success', 'Data ' . $product->name . ' Berhasil diperbarui' );
     }
 
     /**
@@ -93,6 +123,18 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+
+        //cocokan data yang di kirim dengan data yang ada di database
+        $data = Product::findOrFail($id);
+
+        //hapus data foto yang ada di dalam storage 
+        if($data->image && Storage::disk('public')->exists($data->image)) {
+            Storage::disk('public')->delete($data->image);
+        }
+
+        //hapus semua data 
+        $data->delete();
+
+        return back()->with('success', 'Data berhasil di hapus');
     }
 }

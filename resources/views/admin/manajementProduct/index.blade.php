@@ -35,7 +35,7 @@
 
         {{--  Tampilan untuk pesan Berhasil dan Gagal  --}}
         @if (session('success'))
-            <div
+            <div x-data="{ open: true }" x-show="open"
                 class="flex justify-center items-center m-1 mb-4 font-medium py-1 px-2 rounded-md text-white bg-green-600 border border-green-600 ">
                 <div slot="avatar">
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
@@ -47,12 +47,11 @@
                 </div>
                 <div class="text-xl font-normal  max-w-full flex-initial">
                     <div class="py-2">Success
-                        <div class="text-sm font-base">{{ session('success') }}<a
-                                href="/#">here</a></div>
+                        <div class="text-sm font-base">{{ session('success') }}<a href="/#"></a></div>
                     </div>
                 </div>
                 <div class="flex flex-auto flex-row-reverse">
-                    <div>
+                    <div @click="open = false">
                         <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
@@ -79,6 +78,7 @@
                         <th class="px-6 py-3">Category</th>
                         <th class="px-6 py-3">Image</th>
                         <th class="px-6 py-3">Created_at</th>
+                        <th class="px-6 py-3">Updated_at</th>
                         <th class="px-6 py-3 text-center">Actions</th>
                     </tr>
                 </thead>
@@ -96,24 +96,33 @@
                                 {{ $data->ProductType->name ?? 'Tidak ada kategori' }}
                             </td>
                             <td class="px-6 py-4">
-                                <img src="{{ asset(
-                                    '/storage/products
-                                                                                                                                /' . $data->image,
-                                ) }}"
+                                {{--  //cek apakah ada data Imag  --}}
+                                <img src="{{ isset($data->image) && $data->image ? asset('storage/' . $data->image) : asset('storage/noimage.png') }}"
                                     alt="{{ $data->name }}" class="h-12 w-12 rounded-lg object-cover shadow">
                             </td>
                             <td class="px-6 py-4 font-semibold text-gray-800">
                                 {{ $data->created_at }}
                             </td>
+                            <td class="px-6 py-4 font-semibold text-gray-800">
+                                {{ $data->updated_at }}
+                            </td>
                             <td class="px-6 py-4 text-center flex justify-center gap-2">
-                                    <a href="{{ route('manajementProduct.edit', $data->id) }}"
-                                        class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
-                                        Edit
-                                    </a>
-                                <button
-                                    class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow text-sm">🗑️
-                                    Delete
-                                </button>
+                                <a href="{{ route('manajementProduct.edit', $data->id) }}"
+                                    class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
+                                    Edit
+                                </a>
+                                {{--  form untuk delete start  --}}
+                                <form action="{{ route('manajementProduct.destroy', $data->id) }}", method="POST"
+                                    onsubmit="return confirm('Anda Yakin?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button
+                                        class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow text-sm">🗑️
+                                        Delete
+                                    </button>
+                                </form>
+                                {{--  form untuk delete start  --}}
+
                             </td>
                         </tr>
                     @endforeach

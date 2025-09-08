@@ -47,8 +47,7 @@
                 </div>
                 <div class="text-xl font-normal  max-w-full flex-initial">
                     <div class="py-2">Success
-                        <div class="text-sm font-base">{{ session('success') }}<a
-                                href="/#">here</a></div>
+                        <div class="text-sm font-base">{{ session('success') }}<a href="/#">here</a></div>
                     </div>
                 </div>
                 <div class="flex flex-auto flex-row-reverse">
@@ -79,23 +78,19 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
-                   @foreach ($data as $category )
-                       
-                   @endforeach
+                    @foreach ($data as $category)
                         <tr class="hover:bg-gray-50 transition">
                             <td class="px-6 py-4 text-gray-700 font-medium">{{ $category->id }}</td>
                             <td class="px-6 py-4 font-semibold text-gray-800 items-center">{{ $category->name }}</td>
-                            <td class="px-6 py-4 font-semibold text-gray-800 ">{{ $category->created_at }}</td>
+                            <td class="px-6 py-4 font-semibold text-gray-800 ">{{ $category->created_at ? $category->cerated_at : 'Null' }}</td>
                             <td class="px-6 py-4 text-center flex justify-center gap-2">
                                 <button
-                                    class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
-                                    Edit</button>
-                                <button
                                     class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg shadow text-sm">🗑️
-                                    Delete</button>
+                                    Delete
+                                </button>
                             </td>
                         </tr>
-                  
+                    @endforeach
                 </tbody>
             </table>
         </div>
