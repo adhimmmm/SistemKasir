@@ -40,8 +40,8 @@
 
 
         {{--  Tampilan untuk pesan Berhasil dan Gagal  --}}
-        @if (session('success'))
-            <div x-data="{ show: true }" x-show="show"
+        @if (session('success')) 
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 2000 )"
                 class="flex justify-center items-center m-1 mb-4 font-medium py-1 px-2 rounded-md text-white bg-green-600 border border-green-600 ">
                 <div slot="avatar">
                     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
@@ -57,7 +57,7 @@
                     </div>
                 </div>
                 <div class="flex flex-auto flex-row-reverse">
-                    <div x-show="show = false">
+                    <div @click="show = false">
                         <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
@@ -70,13 +70,37 @@
             </div>
         @endif
 
+        {{--  Untuk menampilkan pesan error menambahkan data start  --}}
+        @if ($errors->any())
+            <div x-data="{ show: true }" x-show="show" x-init="setTimeout=(() => show = false, 2000)"
+                class="flex justify-center items-center m-1 font-medium py-1 px-2 rounded-md text-red-700 bg-red-100 border border-red-300 ">
+                <div class="text-xl font-normal  max-w-full flex-initial">
+                    @foreach ($errors->all() as $error)
+                        {{ $error }}
+                    @endforeach
+                </div>
+                <div @click="show = false" class="flex flex-auto flex-row-reverse">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="feather feather-x cursor-pointer hover:text-red-400 rounded-full w-5 h-5 ml-2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        @endif
+        {{--  Untuk menampilkan pesan error menambahkan data end  --}}
+
 
         <!-- Table -->
         <div class="overflow-x-auto bg-white rounded-lg shadow">
             <table class="min-w-full text-sm text-left">
                 <thead class="bg-gray-200 border-b text-gray-600">
                     <tr>
-                        <th class="px-6 py-3">ID</th>
+                        <th class="px-6 py-3">No</th>
                         <th class="px-6 py-3">Name category</th>
                         <th class="px-6 py-3">Created_at</th>
                         <th class="px-6 py-3 text-center">Actions</th>
@@ -85,7 +109,7 @@
                 <tbody class="divide-y divide-gray-200">
                     @foreach ($data as $category)
                         <tr class="hover:bg-gray-50 transition">
-                            <td class="px-6 py-4 text-gray-700 font-medium">{{ $category->id }}</td>
+                            <td class="px-6 py-4 text-gray-700 font-medium">{{ $loop->iteration }}</td>
                             <td class="px-6 py-4 font-semibold text-gray-800 items-center">{{ $category->name }}</td>
                             <td class="px-6 py-4 font-semibold text-gray-800 ">
                                 {{ $category->created_at ?? 'Null' }}</td>
@@ -113,7 +137,7 @@
                                             class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm-text-sm">
                                             Batal
                                         </button>
-                                    </x-slot>🗑️
+                                    </x-slot>
                                     Delete
                                 </x-confirm-modal>
                             </td>

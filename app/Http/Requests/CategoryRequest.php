@@ -9,7 +9,7 @@ class CategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'string|required|max:100|min:5',
+            'name' => 'string|required|max:100',
         ];
     }
 

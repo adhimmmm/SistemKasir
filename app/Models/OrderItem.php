@@ -20,13 +20,13 @@ class OrderItem extends Model
     ];
 
     //relasi antar tabel order_items dengan products (many to one)
-    public function products()
+    public function product()
     {
         return $this->belongsTo(Product::class);
     }
 
     //relasi antar tabel order_items dengan orders (many to one)
-    public function orders()
+    public function order()
     {
         return $this->belongsTo(Order::class);
     }

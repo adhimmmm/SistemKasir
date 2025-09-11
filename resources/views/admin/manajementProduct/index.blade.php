@@ -10,28 +10,30 @@
                     class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow">
                     ➕ Add Product
                 </a>
-                <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg shadow">
+                <a href="{{ route('manajementCategory.index') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg shadow">
                     ➕ Add Category
-                </button>
+                </a>
             </div>
         </div>
 
 
 
         <!-- Filter & Search -->
+        <form action="">
         <div class="bg-white rounded-lg shadow p-4 mb-6 flex flex-col md:flex-row md:items-center md:justify-between">
             <div class="flex items-center space-x-2 w-full md:w-1/2">
                 <input type="text" placeholder="🔍 Search product..."
-                    class="w-full md:w-2/3 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300">
+                    class="w-full md:w-2/3 px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300" autocomplete="off">
                 <select class="px-4 py-2 border rounded-lg focus:ring focus:ring-blue-300">
                     <option value="">All Categories</option>
                     <option value="food">Food</option>
                     <option value="drink">Drink</option>
                     <option value="other">Other</option>
                 </select>
-                <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg">Reset</button>
+                <button type="reset" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg">Reset</button>
             </div>
         </div>
+        </form>
 
         {{--  Tampilan untuk pesan Berhasil dan Gagal  --}}
         @if (session('success'))
@@ -108,7 +110,7 @@
                             </td>
                             <td class="px-6 py-4 text-center flex justify-center gap-2">
                                 <a href="{{ route('manajementProduct.edit', $data->id) }}"
-                                    class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg shadow text-sm">✏️
+                                    class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-2 rounded-lg shadow text-sm">
                                     Edit
                                 </a>
 
@@ -137,11 +139,11 @@
                                             class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm-text-sm">
                                             Batal
                                         </button>
-                                    </x-slot>🗑️
+                                    </x-slot>
                                     Delete
                                 </x-confirm-modal>
 
-                                
+
                             </td>
                         </tr>
                     @endforeach
